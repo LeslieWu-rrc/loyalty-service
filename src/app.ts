@@ -43,6 +43,18 @@ const app: Express = express();
 app.use(express.json());
 
 /**
+ * Retrieve all customers with total count.
+ * @route GET /api/customers
+ * @returns { total: number, customers: Customer[] }
+ */
+app.get("/api/customers", (req: Request, res: Response): void => {
+    res.json({
+        total: customers.length,
+        customers,
+    });
+});
+
+/**
  * Retrieve a customer by ID.
  * @route GET /api/customers/:id
  * @param req - Express request object
